@@ -1,4 +1,4 @@
-Aquí está una wiki para GitHub basada en el código que proporcionaste, estructurada con secciones claras:
+**Sistema de Gestión de Ventas de Zapatos**
 
 ---
 
