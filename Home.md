@@ -1,114 +1,90 @@
-Guía para el Proyecto de Ventas de Zapatos wiki!
-Página Principal (Home.md)
-# Gestión de Ventas de Zapatos
+Aquí está una wiki para GitHub basada en el código que proporcionaste, estructurada con secciones claras:
 
-Bienvenido a la wiki del proyecto de gestión de ventas de zapatos. Este proyecto gestiona las ventas diarias de tres marcas de zapatos: Adidas, Nike y Puma. Permite almacenar las ventas diarias y calcular el total de ventas por día para cada marca, además de ofrecer una interfaz gráfica para consultar las ventas.
+---
 
-## Clases Principales
+# **Wiki: Sistema de Gestión de Ventas de Zapatos**
 
-- **[VentaDia](VentaDia.md)**: Clase que representa las ventas de un día específico.
-- **[ListZapatos](ListZapatos.md)**: Clase que gestiona una lista de ventas diarias.
-- **[Form1](Form1.md)**: Formulario principal para ingresar datos de ventas.
-- **[Form2](Form2.md)**: Formulario secundario para visualizar y filtrar ventas.
+## **Descripción del Proyecto**
+Este proyecto es una aplicación de escritorio en C# para gestionar las ventas diarias de tres marcas de zapatos: Adidas, Nike y Puma. Permite registrar, visualizar y filtrar las ventas por marca en diferentes días de la semana, con una interfaz amigable basada en Windows Forms.
 
-## Cómo Usar
+---
 
-1. **Ingresar Datos**: Utiliza `Form1` para ingresar las ventas diarias.
-2. **Visualizar Datos**: Utiliza `Form2` para ver y filtrar las ventas por marca.
-3. **Cálculos Automáticos**: El sistema calcula automáticamente el total de ventas por día.
+## **Estructura del Proyecto**
+### **1. Clase `VentaDia`**
+Representa una venta diaria para las marcas Adidas, Nike y Puma.
+#### **Propiedades:**
+- `Dia` (string): Día de la semana.
+- `Adidas` (int): Cantidad de zapatos Adidas vendidos.
+- `Nike` (int): Cantidad de zapatos Nike vendidos.
+- `Puma` (int): Cantidad de zapatos Puma vendidos.
+- `PrecioAdidas` (decimal): Precio unitario de los zapatos Adidas.
+- `PrecioNike` (decimal): Precio unitario de los zapatos Nike.
+- `PrecioPuma` (decimal): Precio unitario de los zapatos Puma.
 
-Página de la Clase VentaDia (VentaDia.md)
-# Clase VentaDia
+#### **Métodos:**
+- `CalcularTotalVentas()`: Calcula el total de las ventas del día.
+- `ToString()`: Devuelve una representación en texto de la venta.
 
-La clase `VentaDia` representa las ventas de un día específico para las marcas Adidas, Nike y Puma.
+---
 
-## Propiedades
+### **2. Clase `ListZapatos`**
+Gestiona una lista de ventas diarias.
+#### **Propiedades:**
+- `ventasSemana` (List<VentaDia>): Lista que almacena las ventas.
 
-- `Dia`: Día de la semana.
-- `Adidas`: Cantidad de zapatos Adidas vendidos.
-- `Nike`: Cantidad de zapatos Nike vendidos.
-- `Puma`: Cantidad de zapatos Puma vendidos.
-- `PrecioAdidas`: Precio unitario de los zapatos Adidas.
-- `PrecioNike`: Precio unitario de los zapatos Nike.
-- `PrecioPuma`: Precio unitario de los zapatos Puma.
-
-## Métodos
-
-- `CalcularTotalVentas()`: Calcula el total de ventas del día.
-- `ToString()`: Devuelve una representación en cadena de las ventas del día.
-
-## Ejemplo de Uso
-
-```csharp
-VentaDia venta = new VentaDia("Lunes", 10, 5, 3, 120.50m, 150.00m, 100.00m);
-Console.WriteLine(venta.ToString());
-Console.WriteLine("Total Ventas: " + venta.CalcularTotalVentas().ToString("C"));
-
-
-#### **Página de la Clase `ListZapatos` (`ListZapatos.md`)**
-```markdown
-# Clase ListZapatos
-
-La clase `ListZapatos` gestiona una lista de ventas diarias.
-
-## Propiedades
-
-- `ventasSemana`: Lista de objetos `VentaDia`.
-
-## Métodos
-
+#### **Métodos:**
 - `AgregarVenta(VentaDia venta)`: Agrega una venta a la lista.
-- `ObtenerVentas()`: Devuelve todas las ventas.
-- `FiltrarVentasPorMarca(string marca)`: Filtra las ventas por marca.
+- `ObtenerVentas()`: Devuelve todas las ventas registradas.
+- `FiltrarVentasPorMarca(string marca)`: Filtra las ventas por la marca especificada (`"adidas"`, `"nike"`, `"puma"`).
 
-## Ejemplo de Uso
+---
 
-```csharp
-ListZapatos lista = new ListZapatos();
-lista.AgregarVenta(new VentaDia("Lunes", 10, 5, 3, 120.50m, 150.00m, 100.00m));
-var ventasNike = lista.FiltrarVentasPorMarca("nike");
-
-
-Página de Form1 (Form1.md)
-#### 
-```markdown
-# Formulario Principal (Form1)
-
-El formulario `Form1` permite al usuario ingresar las ventas diarias de zapatos.
-
-## Funcionalidades
-
+### **3. Formulario Principal (`Form1`)**
+Permite ingresar y registrar las ventas de cada día.
+#### **Características:**
 - Selección del día de la semana.
-- Ingreso de cantidades vendidas y precios unitarios para Adidas, Nike y Puma.
-- Botón para guardar los datos.
-- Botón para avanzar al formulario `Form2`.
+- Ingreso de la cantidad y precio de zapatos vendidos para cada marca.
+- Validación de datos ingresados.
+- Botón para guardar la venta.
+- Redirección a un segundo formulario para ver las ventas registradas.
 
-## Ejemplo de Uso
+---
 
-1. Selecciona un día de la semana.
-2. Ingresa las cantidades y precios.
-3. Haz clic en "Guardar" para almacenar los datos.
-4. Haz clic en "Siguiente" para ver las ventas en `Form2`.
+### **4. Formulario de Visualización (`Form2`)**
+Muestra las ventas registradas en un `DataGridView`.
+#### **Características:**
+- Botones para filtrar ventas por marca (`Adidas`, `Nike`, `Puma`).
+- Visualización del total de ventas por día.
+- Opción para regresar al formulario principal o salir de la aplicación.
 
-Página de Form2 (Form2.md)
+---
 
+## **Interfaz de Usuario**
+1. **Formulario Principal (`Form1`)**  
+   Permite registrar ventas diarias de forma rápida y sencilla.
+   
+2. **Formulario de Visualización (`Form2`)**  
+   Muestra las ventas en un formato de tabla con opciones de filtro.
 
-# Formulario Secundario (Form2)
+---
 
-El formulario `Form2` permite visualizar y filtrar las ventas por marca.
+## **Cómo Ejecutar el Proyecto**
+1. Clona este repositorio en tu máquina local.
+2. Abre el proyecto en Visual Studio.
+3. Compila y ejecuta la aplicación.
+4. Registra las ventas en el formulario principal y utiliza el formulario secundario para visualizarlas.
 
-## Funcionalidades
+---
 
-- Visualización de todas las ventas en un `DataGridView`.
-- Filtrado de ventas por marca (Adidas, Nike, Puma).
-- Botón para regresar al formulario principal (`Form1`).
-- Botón para salir de la aplicación.
+## **Ejemplos de Uso**
+### Registro de una venta:  
+- Día: Lunes  
+- Adidas: 5 unidades a $50 cada uno  
+- Nike: 3 unidades a $70 cada uno  
+- Puma: 4 unidades a $60 cada uno  
 
-## Ejemplo de Uso
+El total calculado será:  
+`(5 * 50) + (3 * 70) + (4 * 60) = $770`
 
-1. Utiliza los botones para filtrar las ventas por marca.
-2. Haz clic en "Todos" para ver todas las ventas.
-3. Haz clic en "Menú" para regresar a `Form1`.
-4. Haz clic en "Salir" para cerrar la aplicación.
-
+---
 
